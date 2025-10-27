@@ -1,0 +1,381 @@
+/* Sanavision - High Contrast Styling for Low Vision Users */
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Screen reader only class - hides visually but keeps in DOM for screen readers */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Body - High contrast background */
+body {
+    font-family: 'Arial', sans-serif;
+    background: #000000;
+    color: #FFFF00;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Main container */
+#app {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    gap: 2rem;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 1.5rem 0;
+}
+
+#logo {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #00FFFF;
+    text-shadow: 0 0 10px #00FFFF, 0 0 20px #00FFFF;
+    letter-spacing: 0.5rem;
+}
+
+/* Status Section */
+#status {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: #1a1a1a;
+    border: 3px solid #FFFF00;
+    border-radius: 1rem;
+}
+
+#status-text {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #FFFF00;
+    margin-bottom: 1rem;
+    min-height: 3rem;
+}
+
+#status-icon {
+    font-size: 4rem;
+    line-height: 1;
+}
+
+/* Voice Input Display */
+#voice-input-display {
+    text-align: center;
+    padding: 1rem;
+}
+
+#transcript {
+    font-size: 1.5rem;
+    color: #00FF00;
+    min-height: 3rem;
+    padding: 1rem;
+    background: #0a0a0a;
+    border: 2px solid #00FF00;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+#mic-indicator {
+    font-size: 4rem;
+    display: inline-block;
+}
+
+/* Pulsing animation for microphone */
+.pulsing {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.7;
+    }
+}
+
+/* Control Panel */
+#control-panel {
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.large-button {
+    width: 90%;
+    max-width: 400px;
+    height: 120px;
+    background: #00FF00;
+    color: #000000;
+    font-size: 2.5rem;
+    font-weight: 900;
+    border: none;
+    border-radius: 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px #00FF00;
+}
+
+.large-button:hover,
+.large-button:focus {
+    background: #00CC00;
+    transform: scale(1.05);
+    box-shadow: 0 0 30px #00FF00;
+}
+
+.large-button:active {
+    transform: scale(0.95);
+}
+
+.large-button:focus {
+    outline: 4px solid #FFFF00;
+    outline-offset: 4px;
+}
+
+/* Route Information */
+#route-info {
+    background: #1a1a1a;
+    border: 3px solid #00FFFF;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    margin-top: 1rem;
+}
+
+#route-summary {
+    font-size: 1.2rem;
+    color: #00FFFF;
+    margin-bottom: 1rem;
+}
+
+#next-instruction {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #FFFF00;
+    min-height: 3rem;
+}
+
+/* Navigation Status */
+#navigation-status {
+    text-align: center;
+    padding: 1rem;
+    background: #0a0a0a;
+    border: 2px solid #FFFF00;
+    border-radius: 0.5rem;
+}
+
+#distance-display {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #00FFFF;
+    margin-bottom: 0.5rem;
+}
+
+#direction-display {
+    font-size: 1.5rem;
+    color: #FFFF00;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 1rem;
+    margin-top: auto;
+}
+
+/* Loading Overlay */
+#loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+#loading-overlay[aria-hidden="true"] {
+    display: none;
+}
+
+#loading-spinner {
+    width: 80px;
+    height: 80px;
+    border: 8px solid #FFFF00;
+    border-top: 8px solid #00FF00;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 2rem;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+#loading-text {
+    font-size: 2rem;
+    color: #FFFF00;
+    font-weight: bold;
+}
+
+/* Error Overlay */
+#error-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1001;
+}
+
+#error-overlay[aria-hidden="true"] {
+    display: none;
+}
+
+#error-content {
+    background: #000000;
+    border: 4px solid #FF0000;
+    border-radius: 1rem;
+    padding: 2rem;
+    max-width: 90%;
+    text-align: center;
+}
+
+#error-content h2 {
+    color: #FF0000;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+#error-message {
+    color: #FFFF00;
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.button-secondary {
+    background: #FF0000;
+    color: #FFFFFF;
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+}
+
+.button-secondary:hover,
+.button-secondary:focus {
+    background: #CC0000;
+    outline: 3px solid #FFFF00;
+    outline-offset: 3px;
+}
+
+/* Map Container */
+#map-container {
+    background: #0a0a0a;
+    border: 3px solid #00FFFF;
+    border-radius: 1rem;
+    padding: 0.5rem;
+    margin-top: 1rem;
+}
+
+#map-container[aria-hidden="true"] {
+    display: none;
+}
+
+#map-container[aria-hidden="false"] {
+    display: block;
+}
+
+#map {
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    #logo {
+        font-size: 2rem;
+    }
+    
+    #status-text {
+        font-size: 1.5rem;
+    }
+    
+    .large-button {
+        font-size: 2rem;
+        height: 100px;
+    }
+    
+    #transcript {
+        font-size: 1.2rem;
+    }
+    
+    #map-container {
+        height: 250px !important;
+    }
+    
+    #map {
+        height: 100%;
+    }
+}
+
+/* High contrast focus indicators */
+*:focus {
+    outline: 3px solid #FFFF00;
+    outline-offset: 2px;
+}
+
+/* Status specific colors */
+.status-listening {
+    color: #00FF00 !important;
+    text-shadow: 0 0 10px #00FF00;
+}
+
+.status-navigating {
+    color: #00FFFF !important;
+    text-shadow: 0 0 10px #00FFFF;
+}
+
+.status-searching {
+    color: #FFFF00 !important;
+    text-shadow: 0 0 10px #FFFF00;
+}
+
+.status-error {
+    color: #FF0000 !important;
+    text-shadow: 0 0 10px #FF0000;
+}
+

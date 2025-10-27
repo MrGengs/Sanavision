@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sanavision - Navigator Web Audio Real-time untuk Tunanetra">
+    <title>Sanavision - Navigator Audio Real-time</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin=""/>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main application container -->
+    <main id="app" role="main" aria-live="polite" aria-atomic="true">
+        
+        <!-- Header section -->
+        <header role="banner">
+            <h1 class="sr-only">Sanavision - Navigator Audio Real-time</h1>
+            <div id="logo" aria-label="Logo Sanavision">SANAVISION</div>
+        </header>
+
+        <!-- Status display area -->
+        <section id="status" role="status" aria-live="assertive">
+            <div id="status-text" aria-label="Status saat ini">INISIALISASI...</div>
+            <div id="status-icon" aria-hidden="true"></div>
+        </section>
+
+        <!-- Voice input display -->
+        <section id="voice-input-display" role="region" aria-label="Input Suara">
+            <div id="transcript" aria-live="polite" aria-atomic="false"></div>
+            <div id="mic-indicator" class="pulsing" aria-hidden="true">🎤</div>
+        </section>
+
+        <!-- Main button for manual activation -->
+        <section id="control-panel" role="region" aria-label="Kontrol Navigasi">
+            <button id="activate-btn" 
+                    class="large-button" 
+                    aria-label="Aktifkan atau hentikan pendengaran"
+                    role="button">
+                <span id="btn-text">AKTIFKAN</span>
+            </button>
+        </section>
+
+        <!-- Route information (hidden by default) -->
+        <section id="route-info" role="region" aria-label="Informasi Rute" aria-hidden="true">
+            <div id="route-summary"></div>
+            <div id="next-instruction" aria-live="polite"></div>
+        </section>
+
+        <!-- Distance and direction indicator -->
+        <section id="navigation-status" aria-live="polite" aria-atomic="true">
+            <div id="distance-display"></div>
+            <div id="direction-display"></div>
+        </section>
+
+        <!-- Map visualization (optional, for low vision users) -->
+        <section id="map-container" role="region" aria-label="Visualisasi Peta" aria-hidden="true">
+            <div id="map" style="height: 400px; width: 100%; border-radius: 0.5rem;"></div>
+        </section>
+
+        <!-- Help section -->
+        <footer role="contentinfo">
+            <p id="help-text" class="sr-only">
+                Gunakan tombol besar di tengah untuk mengaktifkan Sanavision. 
+                Ucapkan "Sanavision" diikuti perintah Anda.
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- Loading overlay -->
+    <div id="loading-overlay" role="alert" aria-live="polite" aria-hidden="true">
+        <div id="loading-spinner"></div>
+        <p id="loading-text">Memuat...</p>
+    </div>
+
+    <!-- Error overlay -->
+    <div id="error-overlay" role="alert" aria-live="assertive" aria-hidden="true">
+        <div id="error-content">
+            <h2>ERROR</h2>
+            <p id="error-message"></p>
+            <button id="error-close" class="button-secondary">TUTUP</button>
+        </div>
+    </div>
+
+    <!-- Screen reader only content -->
+    <div class="sr-only" role="region" aria-label="Informasi Layar Pembaca">
+        <p>Sanavision: Aplikasi navigasi audio untuk tunanetra. 
+           Digunakan dengan perintah suara untuk navigasi pejalan kaki.</p>
+    </div>
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
+    
+    <script src="app.js"></script>
+</body>
+</html>
+
